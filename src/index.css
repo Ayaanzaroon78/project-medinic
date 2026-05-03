@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #0d2b4e;
+  background: #f5f9fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f5f9fc;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 999px;
+  background: #0d2b4e;
+  color: white;
+  padding: 0.75rem 1rem;
+  transition: top 180ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.focus-ring {
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mednic-teal;
+}
+
+.container-grid {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-pad {
+  @apply py-16 md:py-24;
+}
+
+.btn-primary {
+  @apply focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-mednic-teal px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-600/20 transition hover:-translate-y-0.5 hover:bg-[#009f93];
+}
+
+.btn-secondary {
+  @apply focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-mednic-teal px-6 py-3 text-sm font-semibold text-mednic-navy transition hover:-translate-y-0.5 hover:bg-white;
+}
+
+.eyebrow {
+  @apply mb-3 inline-flex items-center gap-2 rounded-full bg-teal-50 px-4 py-2 text-sm font-semibold text-mednic-teal;
+}
+
+.hero-gradient {
+  background: linear-gradient(90deg, rgba(13, 43, 78, 0.88), rgba(13, 43, 78, 0.55), rgba(0, 181, 165, 0.12));
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.field {
+  @apply focus-ring w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-mednic-navy outline-none transition placeholder:text-slate-400 focus:border-mednic-teal;
+}
+
+.field-error {
+  @apply border-mednic-red bg-red-50;
+}
+
+.card {
+  @apply rounded-xl border border-white/70 bg-white shadow-card;
+}
+
+.marquee {
+  animation: marquee 24s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
